@@ -31,10 +31,13 @@ if (document.readyState === 'loading') {
 }
 
 // ==================== SECTION ====================
-const CENTRAL_LINKS_API = "https://script.google.com/macros/s/AKfycbxFT_0yMGQMp2tK_F3G_ndN-b5URC-PQOxaT63rLPExzCNyV6p9-UKGpKELVnJbc2LA/exec";
+// Backend URLs come from config.js (window.EDUNEERS_CONFIG); fall back to
+// the same hardcoded deployments if config.js fails to load.
+const EDUNEERS_CFG = (typeof window !== 'undefined' && window.EDUNEERS_CONFIG) || {};
+const CENTRAL_LINKS_API = EDUNEERS_CFG.CENTRAL_LINKS_API || "https://script.google.com/macros/s/AKfycbxFT_0yMGQMp2tK_F3G_ndN-b5URC-PQOxaT63rLPExzCNyV6p9-UKGpKELVnJbc2LA/exec";
 
         // Single API for all operations - Grade Sheet handles scan/saveGrade/saveQuiz/saveExtra/getTop
-        let GRADES_API = "https://script.google.com/macros/s/AKfycbyATAge8KOnxJorTSRBKhp01ZNC292S0ScLyUGqyAO8WIJaDbNJi_8htuQhoRNooHrI/exec";
+        let GRADES_API = EDUNEERS_CFG.GRADES_API_URL || "https://script.google.com/macros/s/AKfycbyATAge8KOnxJorTSRBKhp01ZNC292S0ScLyUGqyAO8WIJaDbNJi_8htuQhoRNooHrI/exec";
 
         // 🔗 دالة اختيار الـ API المناسب (الافتراضي أو المخصص للجروب)
         function getEffectiveApi(originalUrl) {

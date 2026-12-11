@@ -298,7 +298,7 @@
           <span>🚀</span>
           <span>إطلاق الإعلان الآن</span>
         </button>
-        <p style="text-align:center; font-size:12px; color: var(--text-muted); margin-top: 12px;">يتم إرسال الرسائل عبر
+        <p style="text-align:center; font-size:12px; color: var(--text-muted); margin-top: 12px;">يتم إرسال الرسائل عبر السيرفر المركزي.</p>
       </div>
     </div>
 
@@ -360,6 +360,7 @@
               <span id="batchAttCrossedCount" style="background:rgba(239,68,68,0.15); color:#ef4444; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:bold; display:none;"></span>
               <span id="batchAttFailCount" style="background:rgba(239,68,68,0.1); color:#ef4444; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:bold;"></span>
             </div>
+            <button id="batchAttCsvBtn" onclick="exportBatchResultsCsv()" style="display:none; margin-bottom:15px; padding:10px 16px; border:none; border-radius:10px; background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-weight:800; font-size:13px; cursor:pointer;">📥 تحميل تقرير CSV</button>
             <div style="max-height:220px; overflow-y:auto; background:rgba(0,0,0,0.2); border-radius:10px; padding:12px; border:1px solid rgba(255,255,255,0.08);">
               <pre id="batchAttLog" style="font-size:11px; color:var(--text-muted); margin:0; white-space:pre-wrap; direction:ltr; text-align:left; font-family:monospace;"></pre>
             </div>
@@ -396,7 +397,9 @@
     </div>
 
   </div>
+  <script src="config.js"></script>
   <script src="index.js?v=1.0.1"></script>
+  <script src="batch-attendance.js"></script>
   
 </body>
 
